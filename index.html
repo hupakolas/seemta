@@ -32,7 +32,7 @@ h2{font-size:1.9rem;font-weight:700}
 .stat{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);padding:16px 18px;border-radius:6px}
 .stat b{display:block;font:700 2rem/1.1 var(--head)}
 .stat span{color:var(--mut);font-size:.92rem}
-.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:20px 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:8px 0 0;padding:10px 0 14px;position:sticky;top:calc(var(--hh,64px) + env(safe-area-inset-top,0px));z-index:5;background:var(--bg)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{font:600 .95rem var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
@@ -199,6 +199,8 @@ $("#groups").addEventListener("click",e=>{
 $("#rate").addEventListener("input",tTotals);
 $("#reset").addEventListener("click",()=>{sel={};document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));tTotals()});
 tTotals();
+const hdr=document.querySelector("header"),setHH=()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");
+setHH();addEventListener("resize",setHH);if(document.fonts)document.fonts.ready.then(setHH);
 addEventListener("hashchange",route);
 render();route();
 </script>
