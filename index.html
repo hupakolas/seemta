@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hupakolas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121416;--surf:#1b1e22;--ink:#eceee9;--mut:#9aa2aa;--line:#2d3238;--acc:#f2c230;--accink:#16191d;--hd:#0b0d0f;--ok:#6fd49c;--okbg:#17301f;--bad:#f09a88;--badbg:#38201b;--neu:#c3c9cf;--neubg:#272b30;
+--head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hd);color:#f1f2ef;border-bottom:4px solid var(--acc)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:800 2rem/1 var(--head);letter-spacing:.02em;color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;flex:none}
+nav{display:flex;gap:4px}
+nav a{color:#d3d7da;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:600}
+nav a:hover{background:#2b3036}
+nav a.on{background:var(--acc);color:var(--accink)}
+a:focus-visible,button:focus-visible,input:focus-visible,th button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{width:100%;flex:1 0 auto;max-width:1100px;margin:0 auto;padding:32px 20px 48px}
+h1,h2{font-family:var(--head);line-height:1.05;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800}
+h2{font-size:1.9rem;font-weight:700}
+.lead{max-width:60ch;color:var(--mut);font-size:1.1rem;margin:14px 0 24px}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none;padding:12px 22px;border-radius:6px;border:0;cursor:pointer;font-size:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.stat{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--acc);padding:16px 18px;border-radius:6px}
+.stat b{display:block;font:700 2rem/1.1 var(--head)}
+.stat span{color:var(--mut);font-size:.92rem}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:20px 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:600 .95rem var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.tabs small{opacity:.65;margin-left:6px}
+input[type=search]{font:inherit;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink);min-width:min(260px,100%)}
+.wrap{overflow-x:auto;background:var(--surf);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--neubg);font-size:.9rem;padding:0}
+th button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 16px;cursor:pointer;font-weight:700}
+th[aria-sort="ascending"] button,th[aria-sort="descending"] button{color:var(--acc)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--neubg) 45%,transparent)}
+tbody tr:hover{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:600}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+th.num button{text-align:right}
+.b{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+.b.ok{background:var(--okbg);color:var(--ok)}.b.x{background:var(--badbg);color:var(--bad)}.b.n{background:var(--neubg);color:var(--neu)}
+.b.fB{background:#3a2d12;color:#f2c230}.b.fD{background:#222a33;color:#9cc4ec}.b.fE{background:#17301f;color:#6fd49c}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.note{color:var(--mut);font-size:.9rem;margin-top:12px}
+.about{max-width:62ch}.about p{color:var(--mut)}
+#home{position:relative;overflow:hidden;min-height:min(72vh,540px);border:1px solid var(--line);border-radius:10px;padding:80px 16px 16px;align-items:flex-start}
+#home:not([hidden]){display:flex}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.disc{position:relative;max-width:56ch;margin:0;font-size:.95rem;line-height:1.6;color:var(--mut);background:rgba(18,20,22,.8);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 6px 6px 0}
+body:has(#tuning:not([hidden])) main{max-width:1500px}
+.calc{margin-top:14px}
+@media (min-width:1280px){#groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a b d" "a c d";gap:0 14px;align-items:start}#groups .grp{margin:0}#groups .grp:nth-child(1){grid-area:a}#groups .grp:nth-child(2){grid-area:b}#groups .grp:nth-child(3){grid-area:c;margin-top:14px}#groups .grp:nth-child(4){grid-area:d}}
+.grp{background:var(--surf);border:1px solid var(--line);border-radius:8px;margin-bottom:16px;overflow:hidden}
+.grp h3{margin:0;padding:9px 14px;font:700 1.25rem/1 var(--head);background:var(--neubg);border-bottom:3px solid var(--acc)}
+.it{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:7px 14px;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it>span{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .85rem var(--body);padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip small{font-size:.88rem;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.chip[aria-pressed="true"] small{color:var(--accink)}
+.sum{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:14px;background:var(--surf);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:8px;padding:12px 16px}
+.pk{flex:1 1 320px;min-width:0}
+.sum h3{margin:0 0 8px;font:700 1.25rem/1 var(--head)}
+.sum ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;max-height:4.6rem;overflow:auto;font-size:.82rem;color:var(--mut)}
+.sum li{display:flex;gap:6px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.tot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 28px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld span,.fld label{font-size:.85rem;color:var(--mut);font-weight:600}
+.fld b{font:700 2rem/1 var(--head);font-variant-numeric:tabular-nums}
+.fld.big b{color:var(--acc)}
+.fld input{width:130px;font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.sum .btn{padding:10px 18px;align-self:flex-end}
+footer{position:sticky;bottom:0;z-index:8;background:var(--hd);border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+@media (max-width:560px){.brand{font-size:1.7rem}nav a{padding:7px 10px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#home"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="#1b1e22" stroke="#f2c230" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 26v-5l4-1 3-5h10l3 5 4 1v5z" fill="#f2c230"/><path d="M16 16.5h8l1.8 3.5H14.2z" fill="#1b1e22"/><circle cx="14" cy="26.5" r="3" fill="#1b1e22" stroke="#f2c230" stroke-width="2"/><circle cx="27" cy="26.5" r="3" fill="#1b1e22" stroke="#f2c230" stroke-width="2"/></svg>hupakolas</a>
+<nav aria-label="Főmenü"><a href="#home" data-p="home">Főoldal</a><a href="#vehicles" data-p="vehicles">Járművek</a><a href="#tuning" data-p="tuning">Tuning kalkulátor</a><a href="#about" data-p="about">Névjegy</a></nav>
+</div></header>
+<main>
+<section class="page" id="home">
+<svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1233"/><stop offset=".55" stop-color="#8a3355"/><stop offset="1" stop-color="#f3913c"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#121416" stop-opacity="0"/><stop offset="1" stop-color="#121416" stop-opacity=".85"/></linearGradient><g id="palm" fill="none" stroke="#0c0d10" stroke-linecap="round"><path d="M150 560Q165 470 140 400" stroke-width="7"/><path d="M140 400q-40-5-70 25M140 400q-25-35-65-25M140 400q10-40 50-40M140 400q35-15 60 15M140 400q20 5 40 40" stroke-width="5"/></g></defs><rect width="1200" height="600" fill="url(#sk)"/><circle cx="860" cy="430" r="70" fill="#ffd27a" opacity=".9"/><g fill="#15161c"><rect x="0" y="380" width="90" height="170"/><rect x="90" y="300" width="70" height="250"/><rect x="160" y="350" width="60" height="200"/><rect x="220" y="260" width="80" height="290"/><rect x="300" y="340" width="70" height="210"/><rect x="370" y="390" width="100" height="160"/><rect x="470" y="310" width="60" height="240"/><rect x="530" y="360" width="90" height="190"/><rect x="620" y="280" width="70" height="270"/><rect x="690" y="350" width="80" height="200"/><rect x="770" y="320" width="70" height="230"/><rect x="840" y="380" width="100" height="170"/><rect x="940" y="290" width="80" height="260"/><rect x="1020" y="350" width="70" height="200"/><rect x="1090" y="310" width="110" height="240"/></g><g fill="#ffd27a" opacity=".8"><rect x="110" y="320" width="6" height="8"/><rect x="126" y="340" width="6" height="8"/><rect x="240" y="290" width="6" height="8"/><rect x="258" y="320" width="6" height="8"/><rect x="320" y="370" width="6" height="8"/><rect x="550" y="390" width="6" height="8"/><rect x="640" y="310" width="6" height="8"/><rect x="660" y="340" width="6" height="8"/><rect x="960" y="320" width="6" height="8"/><rect x="990" y="350" width="6" height="8"/><rect x="1120" y="340" width="6" height="8"/><rect x="1150" y="380" width="6" height="8"/></g><use href="#palm"/><use href="#palm" x="880"/><rect y="540" width="1200" height="60" fill="#0e0f12"/><path d="M0 575H1200" stroke="#f2c230" stroke-width="4" stroke-dasharray="50 40"/><rect width="1200" height="600" fill="url(#sh)"/></svg>
+<p class="disc">Ez a weboldal nem hivatalos SeeMTA weboldal, és semmilyen formában nem áll kapcsolatban a SeeMTA csapatával. Ez egy közösségi segédeszköz, amit játékosok készítettek játékosoknak.</p>
+</section>
+<section class="page" id="vehicles" hidden>
+<h2>Járművek</h2>
+<div class="tools">
+<div class="tabs" id="tabs" role="group" aria-label="Kategória"></div>
+<input type="search" id="q" placeholder="Keresés" aria-label="Keresés">
+</div>
+<div class="wrap"><table>
+<thead><tr id="head"></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="note">A limit a megmaradt / maximális darabszámot mutatja. Kattints egy oszlopfejlécre a rendezéshez.</p>
+</section>
+<section class="page about" id="about" hidden>
+<h2>Névjegy</h2>
+<p>Ez a weboldal a SeeMTA-hoz készült eszközök gyűjteménye.</p>
+<p>Discordon itt értek el: @hupakolas</p>
+</section>
+<section class="page" id="tuning" hidden>
+<h2>Tuning kalkulátor</h2>
+<p class="note" style="margin:6px 0 0">Az árak PP-ben értendők.</p>
+<div class="calc">
+<div id="groups"></div>
+<aside class="sum">
+<div class="pk"><h3>Összesítés</h3><ul id="picked"></ul></div>
+<div class="tot">
+<div class="fld"><label for="rate">1 PP ára ($)</label><input type="text" id="rate" inputmode="decimal" value="1100" placeholder="pl. 1100" autocomplete="off"></div>
+<div class="fld"><span>Összesen (PP)</span><b id="tpp">0 PP</b></div>
+<div class="fld big"><span>Végösszeg ($)</span><b id="tusd">0 $</b></div>
+<button class="btn" id="reset" type="button">Kiválasztás törlése</button>
+</div>
+</aside>
+</div>
+</section>
+</main>
+<footer>© hupakolas</footer>
+<script>
+const D=[["Bandito",32000,2000000,0,0,"cars","B"],["Bergkraft B1000",7500,280000,450,450,"cars","B"],["Blackstone Ridge Sport",6000,230000,650,650,"cars","BD"],["Bobcat",2000,25000,null,null,"cars","D"],["Bravon BULL 1500 Limited",30000,1300000,5,5,"cars","BD"],["Bravon Cobra RS-T",26900,610000,30,30,"cars","B"],["Bravon Crown 440",6500,240000,null,null,"cars","B"],["Bravon Devil RS-T",29000,1250000,70,70,"cars","B"],["Bravon Loader T",18500,690000,null,null,"cars","B"],["Crod Attention RS",16500,610000,300,300,"cars","B"],["Crod C150",2500,85000,500,500,"cars","BD"],["Crod C150 Behemoth",32000,1400000,5,5,"cars","BD"],["Crod C150 XL SquadCrew",24900,2195000,30,30,"cars","BD"],["Crod C550 Towtruck",36000,1800000,0,0,"cars","D"],["Crod Camper",26600,840000,25,25,"cars","D"],["Crod Mule GT",18500,685000,30,30,"cars","B"],["Crod Pick Up Custom",22000,680000,20,20,"cars","B"],["Crod Prey",36000,1380000,5,5,"cars","B"],["Crod Silverhawk",19800,785000,550,500,"cars","B"],["Crod Thrifter",3500,160000,null,null,"cars","BD"],["Fioravanti Tornado",27000,950000,18,18,"cars","B"],["Gamma Nero Vittoria",32500,735000,20,20,"cars","BD"],["Heisler 315 Turbo",33000,980000,65,65,"cars","B"],["Inductor Make S",49900,4500000,0,0,"cars","E"],["Inductor Make X",51900,5000000,0,0,"cars","E"],["Inductor Make Y",39000,2400000,5,5,"cars","E"],["Ironhawk Phoenix",9800,265000,450,450,"cars","B"],["Kaizen Arashi 4",21000,800000,34,34,"cars","B"],["Kaizen Arashi 90",38000,2200000,0,0,"cars","B"],["Kaizen Cavari 70",17900,990000,200,200,"cars","BD"],["Kaizen LS 310",29000,680000,25,25,"cars","B"],["Kurotai Raijin XRS TI",19000,565000,60,60,"cars","B"],["Laerol Sytta",32000,2000000,24,24,"cars","B"],["Landridge City Car Limousine",26000,1100000,60,60,"cars","B"],["Landridge City Coupe",18000,690000,15,15,"cars","B"],["MacRaeven S1",32000,1400000,0,0,"cars","B"],["Maibashi Yurei GTX",22000,540000,60,60,"cars","B"],["Mauler M2",19500,480000,350,350,"cars","BD"],["Millford Rebel Comet",18000,545000,65,65,"cars","B"],["Moskar 107",2000,85000,null,null,"cars","B"],["Nakata MZ-X UrT",1000,38000,null,null,"cars","B"],["Nakata Minji",8000,138000,70,70,"cars","B"],["Oudin 2T Sport Coupe",22500,1100000,15,15,"cars","B"],["Oudin 40",3800,148000,null,null,"cars","D"],["Oudin F8 Sport",32000,1620000,0,0,"cars","B"],["Oudin Fourway Sport",32000,1250000,0,0,"cars","B"],["Oudin G7",25000,1200000,10,10,"cars","D"],["Oudin O3",6800,138000,null,null,"cars","BD"],["Oudin O4 Sport Combi",29900,1550000,25,25,"cars","BD"],["Oudin O6 Sport Combi",34000,1500000,10,10,"cars","BD"],["Oudin O8",4500,185000,null,null,"cars","BD"],["Oxtrail Trekker",9500,360000,1000,1000,"cars","BD"],["Rockland Conquer 8",45000,2500000,0,0,"cars","B"],["Rockland Glen Rock",20000,800000,400,400,"cars","B"],["Rockland Goldline 1500",4000,145000,80,80,"cars","BD"],["Rockland Impaler",18000,505000,40,40,"cars","B"],["Rockland Marco Z1",20000,780000,18,18,"cars","B"],["Rockland Michelle S",16500,490000,22,22,"cars","B"],["Rosetti BC",33000,2850000,30,30,"cars","B"],["Sienna 175Y",24000,890000,15,15,"cars","B"],["Sienna 480XS",8500,205000,60,60,"cars","B"],["Sienna T-RS",28000,990000,30,30,"cars","B"],["Sienna Tegami",19000,1900000,2000,2000,"cars","E"],["Sienna Tengoku S25 T-RS",21000,540000,60,60,"cars","B"],["Slavora Octet",4500,120000,null,null,"cars","D"],["Slavora Octet RS Combi",24000,1100000,20,20,"cars","D"],["Steiner 190 E2",35000,1200000,5,5,"cars","B"],["Steiner 300",18500,685000,300,300,"cars","BD"],["Steiner 500 GW",38000,3500000,4,4,"cars","B"],["Steiner Grouppe-C 206",25000,650000,120,120,"cars","BD"],["Steiner Grouppe-E 210",8000,240000,30,30,"cars","BD"],["Steiner Gruppe-E 212 Combi",21500,700000,30,30,"cars","BD"],["Steiner Gruppe-G 463",46500,2350000,2,2,"cars","BD"],["Steiner Gruppe-S 220",14800,480000,null,null,"cars","BD"],["Steiner Kurier",12000,400000,null,null,"cars","D"],["Steiner S63",49500,2300000,0,0,"cars","B"],["Steiner SMT Einz",51500,5560000,0,0,"cars","B"],["Steiner SMT GT",32000,1650000,0,0,"cars","B"],["VALTO Lince",4000,160000,null,null,"cars","D"],["Valmorin Elysion",40000,1950000,0,0,"cars","B"],["Walton",2000,25000,null,null,"cars","D"],["Zivilfahr Austre",3500,165000,null,null,"cars","BD"],["Zivilfahr Diener",14500,685000,1500,1500,"cars","D"],["Zivilfahr Kafer",4000,120000,130,130,"cars","B"],["Zivilfahr Karavan",1500,300000,null,null,"cars","D"],["Zivilfahr Sirova",8000,320000,420,420,"cars","BD"],["Zivilfahr Sturm S6",4000,140000,null,null,"cars","D"],["Zivilfahr Trion 1",2800,100000,null,null,"cars","BD"],["Zivilfahr Trion 4",9500,500000,500,500,"cars","BD"],["Zivilfahr Trion 5",5500,208000,60,60,"cars","BD"],["Zivilfahr Trion 7",18000,540000,15,15,"cars","BD"],["Übermachen Gelander 3",25900,2695000,30,30,"cars","BD"],["Übermachen Gelander 5",19000,695000,120,120,"cars","BD"],["Übermachen S4 Konkurrenz",49000,3250000,0,0,"cars","B"],["Übermachen S635 CSi e24",28000,1280000,0,0,"cars","B"],["Übermachen S8 Konkurrenz",49500,3600000,0,0,"cars","B"],["Übermachen Style 3 G20",29900,1790000,0,0,"cars","BD"],["Übermachen Style 3 e46",24000,645000,30,30,"cars","BD"],["Übermachen Style 5 F11",21000,1700000,15,15,"cars","BD"],["Übermachen Style 5 e34",26000,1150000,20,20,"cars","BD"],["Übermachen Style 5 e60",21000,820000,35,35,"cars","BD"],["Übermachen Style 7 e38",6500,215000,null,null,"cars","BD"],["Übermachen Style 7 e65",5000,185000,null,null,"cars","BD"],["Kaito Velox",2500,40000,null,null,"moto","B"],["Kazuma Shinobi X20R",19900,1295000,50,50,"moto","B"],["Kazuma Shuryo",4000,160000,null,null,"moto","B"],["Maibashi SnowRunner",14990,1900000,20,20,"moto","B"],["Quadbike",37000,423000,0,0,"moto","B"],["Ryder-Graves Chubby",6900,220000,400,400,"moto","B"],["Ryder-Graves Wristhandler",6900,230000,500,500,"moto","B"],["Sanchez",5000,15000,2600,2600,"moto","B"],["Seeaomi Scooter Ultra",6900,500000,700,700,"moto","E"],["Velcati Stratonera GP-R",6000,190000,200,200,"moto","B"],["Übermachen Radfahren 1200",20900,950000,25,25,"moto","B"],["BMX",800,5000,null,null,"bikes",""],["Bike",800,5000,null,null,"bikes",""],["Mountain Bike",800,5000,null,null,"bikes",""]];
+const CATS={cars:"Autók",moto:"Motorok",bikes:"Biciklik"};
+const COLS=[["Jármű",0,""],["Üzemanyag",6,""],["Ár (PP)",1,"num"],["Ár ($)",2,"num"],["Limit",3,""]];
+const fmt=n=>n.toLocaleString("de-DE");
+const FUEL={B:"Benzin",D:"Dízel",E:"Elektromos"};
+const fuel=s=>s?[...s].map(c=>'<span class="b f'+c+'">'+FUEL[c]+"</span>").join(" "):"–";
+const $=s=>document.querySelector(s);
+let cat="cars",q="",sort={k:0,d:1};
+
+function route(){
+  const h=location.hash.slice(1);
+  const p=["home","vehicles","tuning","about"].includes(h)?h:"home";
+  document.querySelectorAll(".page").forEach(e=>e.hidden=e.id!==p);
+  document.querySelectorAll("nav a").forEach(a=>{a.classList.toggle("on",a.dataset.p===p);a.toggleAttribute("aria-current",a.dataset.p===p)});
+  scrollTo(0,0);
+}
+function limitCell(r){
+  if(r[3]===null)return '<span class="b n">Nincs</span>';
+  if(r[4]===0)return '<span class="b n">0</span>';
+  return '<span class="b ok">'+r[3]+" / "+r[4]+"</span>";
+}
+function key(r,k){return k===3?(r[3]===null?Infinity:r[4]):r[k]}
+function render(){
+  $("#tabs").innerHTML=Object.entries(CATS).map(([c,l])=>'<button aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+l+"<small>"+D.filter(r=>r[5]===c).length+"</small></button>").join("");
+  $("#head").innerHTML=COLS.filter(c=>c[1]!==6||cat!=="bikes").map(([l,k,c])=>'<th class="'+c+'" aria-sort="'+(sort.k===k?(sort.d>0?"ascending":"descending"):"none")+'"><button data-k="'+k+'">'+l+"</button></th>").join("");
+  const rows=D.filter(r=>r[5]===cat&&r[0].toLowerCase().includes(q)).sort((a,b)=>{
+    const x=key(a,sort.k),y=key(b,sort.k);
+    if(x===y)return 0;
+    return (typeof x==="string"?x.localeCompare(y):x-y)*sort.d;
+  });
+  $("#rows").innerHTML=rows.length?rows.map(r=>'<tr><td class="n">'+r[0]+"</td>"+(cat==="bikes"?"":"<td>"+fuel(r[6])+"</td>")+'<td class="num">'+fmt(r[1])+'</td><td class="num">'+fmt(r[2])+" $</td><td>"+limitCell(r)+"</td></tr>").join(""):'<tr><td colspan="5" class="empty">Nincs találat. Próbálj rövidebb keresőszót.</td></tr>';
+}
+function stats(){
+  const top=[...D].sort((a,b)=>b[2]-a[2])[0];
+  const items=[[D.length,"vehicles listed"],[D.filter(r=>r[3]!==null&&r[4]===0).length,"currently unavailable"],[D.filter(r=>r[3]===null).length,"with no purchase limit"],[top[0],"most expensive, "+fmt(top[2])+" $"]];
+  $("#stats").innerHTML=items.map(i=>'<div class="stat"><b>'+(typeof i[0]==="number"?fmt(i[0]):i[0])+"</b><span>"+i[1]+"</span></div>").join("");
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;render()}});
+$("#head").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k;sort=sort.k===k?{k,d:-sort.d}:{k,d:1};render()});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+const T=[["Teljesítmény",[["Motor",[["Venom",1200]]],["Turbó",[["Venom",1200],["Egyedi",3400]]],["ECU",[["Venom",1200],["Állítható",4500]]],["Váltó",[["Venom",1200]]],["Függesztés",[["Venom",1200]]],["Fék",[["Venom",1200]]],["Gumi",[["Venom",1200]]],["Súlycsökkentés",[["Venom",1200]]]]],
+["Optika",[["Airride",[["",1500]]],["Neon",[["Állítható Neon",1200]]],["Kérék Paintjob",[["",1200]]],["Kérék Spinner",[["Króm",1200],["Színezhető",1500]]],["Lámpa Paintjob",[["",1600]]]]],
+["Fényezés",[["Egyedi Paintjob",[["",2300]]],["Fényezésvédelem",[["Kerámia",200]]]]],
+["Extrák",[["Backfire",[["Normál",1800],["Egyedi",4500]]],["Nitro",[["",2000]]],["Traffipax",[["",2000]]],["Rendszám",[["",1500]]],["Rendszámkeret",[["",1500]]],["Meghajtás",[["Állítható",1200]]],["Duda",[["",1800]]],["LSD ajtó",[["",1500]]]]]];
+let sel={};
+function tTotals(){
+  let pp=0,li=[];
+  T.forEach((g,gi)=>g[1].forEach((it,ii)=>{const o=sel[gi+"-"+ii];if(o===undefined)return;const op=it[1][o];pp+=op[1];li.push("<li><span>"+it[0]+(op[0]?" – "+op[0]:"")+"</span><span>"+fmt(op[1])+" PP</span></li>")}));
+  const r=Math.max(0,parseFloat($("#rate").value.replace(",","."))||0);
+  $("#picked").innerHTML=li.join("")||"<li>Még nincs kiválasztva semmi.</li>";
+  $("#tpp").textContent=fmt(pp)+" PP";
+  $("#tusd").textContent=fmt(Math.round(pp*r))+" $";
+}
+$("#groups").innerHTML=T.map((g,gi)=>'<div class="grp"><h3>'+g[0]+"</h3>"+g[1].map((it,ii)=>'<div class="it"><span>'+it[0]+'</span><div class="opts">'+it[1].map((o,oi)=>'<button type="button" class="chip" aria-pressed="false" data-k="'+gi+"-"+ii+'" data-o="'+oi+'">'+(o[0]?o[0]+" ":"")+"<small>"+fmt(o[1])+"</small></button>").join("")+"</div></div>").join("")+"</div>").join("");
+$("#groups").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  const k=b.dataset.k,o=+b.dataset.o;
+  if(sel[k]===o)delete sel[k];else sel[k]=o;
+  document.querySelectorAll('.chip[data-k="'+k+'"]').forEach(c=>c.setAttribute("aria-pressed",sel[k]===+c.dataset.o));
+  tTotals();
+});
+$("#rate").addEventListener("input",tTotals);
+$("#reset").addEventListener("click",()=>{sel={};document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));tTotals()});
+tTotals();
+addEventListener("hashchange",route);
+render();route();
+</script>
+</body>
+</html>
